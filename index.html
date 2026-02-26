@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moniepoint Clone</title>
+
+<style>
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --text:#0f172a;
+  --sub:#475569;
+  --primary:#22c55e;
+  --sidebar:#0f2a44;
+}
+
+.dark{
+  --bg:#0b1220;
+  --card:#111827;
+  --text:#e5e7eb;
+  --sub:#9ca3af;
+  --sidebar:#020617;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:var(--sidebar);
+  min-height:100vh;
+  padding:30px 20px;
+  position:fixed;
+}
+
+.logo{
+  color:var(--primary);
+  font-size:22px;
+  font-weight:900;
+  margin-bottom:30px;
+}
+
+.sidebar a{
+  display:block;
+  color:#cbd5e1;
+  text-decoration:none;
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:8px;
+  transition:.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+  background:#134e4a;
+  color:var(--primary);
+}
+
+/* MAIN */
+.main{
+  margin-left:240px;
+  padding:30px;
+  width:100%;
+}
+
+/* AUTH */
+.auth{
+  max-width:400px;
+  margin:80px auto;
+  background:var(--card);
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.auth h2{
+  margin-bottom:20px;
+}
+
+.auth input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+}
+
+.auth button{
+  width:100%;
+  padding:12px;
+  background:var(--primary);
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  margin-bottom:80px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s;
+}
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* HOME */
+.home{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.home h1{
+  font-size:44px;
+}
+
+.home p{
+  margin:20px 0;
+  color:var(--sub);
+}
+
+/* IMAGE GRID */
+.image-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.image-grid img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* DASHBOARD CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.card h3{
+  color:var(--sub);
+  font-size:14px;
+}
+.card p{
+  font-size:28px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+/* CHART */
+.chart{
+  background:var(--card);
+  padding:20px;
+  border-radius:15px;
+  margin-top:30px;
+}
+.bars{
+  display:flex;
+  align-items:flex-end;
+  gap:15px;
+  height:180px;
+}
+.bar{
+  flex:1;
+  background:var(--primary);
+  border-radius:6px;
+  animation:grow 1s ease;
+}
+@keyframes grow{
+  from{height:0}
+}
+
+/* TOGGLE */
+.toggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:var(--card);
+  padding:10px 15px;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  body{flex-direction:column;}
+  .sidebar{width:100%;position:relative;}
+  .main{margin-left:0;}
+  .home{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">Moniepoint</div>
+  <a href="#home">Home</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#transfer">Transfer</a>
+  <a href="#transactions">Transactions</a>
+  <a href="#settings">Settings</a>
+</div>
+
+<!-- DARK MODE -->
+<div class="toggle" onclick="toggleDark()">🌙 Dark</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- LOGIN -->
+<div class="auth" id="login">
+  <h2>Login</h2>
+  <input placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<section id="home">
+  <div class="home">
+    <div>
+      <h1>Powering Businesses with POS</h1>
+      <p>Fast payments, transfers and business growth tools.</p>
+    </div>
+    <div class="image-grid">
+      <img src="./pos-machine.jpeg">
+      <img src="./possssss.jpg">
+      <img src="./moniepoint-pos.webp">
+      <img src="./image-of-bank.jpg">
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h2>Dashboard</h2>
+  <div class="cards">
+    <div class="card"><h3>Wallet</h3><p>₦120,500</p></div>
+    <div class="card"><h3>POS Today</h3><p>₦45,200</p></div>
+    <div class="card"><h3>Total Revenue</h3><p>₦820,000</p></div>
+  </div>
+
+  <div class="chart">
+    <h3>Weekly POS</h3>
+    <div class="bars">
+      <div class="bar" style="height:40%"></div>
+      <div class="bar" style="height:70%"></div>
+      <div class="bar" style="height:55%"></div>
+      <div class="bar" style="height:90%"></div>
+      <div class="bar" style="height:65%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="transfer"><h2>Transfer</h2><p>Instant bank transfers.</p></section>
+<section id="transactions"><h2>Transactions</h2><p>Transaction history.</p></section>
+<section id="settings"><h2>Settings</h2><p>Security & preferences.</p></section>
+
+</div>
+
+<script>
+/* FAKE LOGIN */
+function login(){
+  document.getElementById("login").style.display="none";
+}
+
+/* DARK MODE */
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+/* SCROLL ANIMATION */
+const sections=document.querySelectorAll("section");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("show")}
+  })
+},{threshold:.3});
+sections.forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
